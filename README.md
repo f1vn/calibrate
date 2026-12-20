@@ -9,7 +9,7 @@ An agent skill that calibrates mobile UI/UX work against the evidence. Every rul
 Claude Code (personal skills folder):
 
 ```
-git clone https://github.com/OWNER/calibrate ~/.claude/skills/calibrate
+git clone https://github.com/f1vn/calibrate ~/.claude/skills/calibrate
 ```
 
 Or per project: clone into `.claude/skills/calibrate` inside the repo. Then ask for a design review, an audit or design guidance on a mobile screen, or run `/calibrate`.
