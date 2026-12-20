@@ -1,0 +1,76 @@
+# CALIBRATE
+
+> Calibrating scan ... 100%
+
+An agent skill that calibrates mobile UI/UX work against the evidence. Every rule is traced to a source and graded by how strong that source is. Behind the rules sit Apple's Human Interface Guidelines, Google's Material Design 3 and the Impeccable design skill, cross-checked against each other and against the research.
+
+## Install
+
+Claude Code (personal skills folder):
+
+```
+git clone https://github.com/OWNER/calibrate ~/.claude/skills/calibrate
+```
+
+Or per project: clone into `.claude/skills/calibrate` inside the repo. Then ask for a design review, an audit or design guidance on a mobile screen, or run `/calibrate`.
+
+Most design guidance given by coding agents is a mix of taste, platform convention and half-remembered "UX laws". Some of it is well supported, some is folklore, and some has been contradicted by the research it claims to come from. This skill separates the three.
+
+Scope: mobile only (iOS apps, Android apps, mobile web).
+
+## How it works
+
+- `evidence/` holds the evidence base: one file per domain, one entry per rule.
+- Each entry states the claim, the source, what the source actually found, where it stops applying, and a concrete design implication.
+- Each entry carries a grade, so an agent can tell a replicated finding from a platform convention.
+- Claims that are popular but unsupported are kept as `MYTH` entries, so the agent stops repeating them.
+- `SKILL.md` tells the agent how to use the evidence base to guide new designs and audit existing ones, citing the entry ID and grade for each finding.
+
+## Evidence grades
+
+| Grade | Meaning |
+|---|---|
+| A | Replicated across multiple independent controlled studies, or a meta-analysis |
+| B | One peer-reviewed controlled study, or large-scale systematic usability testing with a published method |
+| C | Platform guideline, standard or expert consensus without public supporting data |
+| D | Folklore; no supporting evidence found |
+| F | Contradicted by evidence |
+
+A grade describes the evidence, not the importance of the rule. A grade C rule from a platform guideline can still be the right thing to follow; the grade says why you are following it.
+
+## Verification rule
+
+Every source in an entry must have been opened and read by whoever wrote the entry. The entry records what was read: full text, abstract only, or not accessible. Entries whose primary source could not be opened are marked `UNVERIFIED` and must not be presented as established.
+
+## Status
+
+Graded evidence compiled 2026-12-18 and revised 2026-12-19 against the two reference layers. 132 entries: 4 at grade A, 52 at B, 51 at C, 15 at D, 10 at F. 23 are myth entries. `evidence/INDEX.md` lists them all.
+
+| Domain | File | Entries |
+|---|---|---|
+| Touch targets, reach and ergonomics | `evidence/touch-targets.md` | 18 |
+| Forms and text input | `evidence/forms-input.md` | 21 |
+| Navigation and gestures | `evidence/navigation-gestures.md` | 22 |
+| Perceived performance, feedback and motion | `evidence/performance-feedback.md` | 23 |
+| Readability, typography and content | `evidence/readability-typography.md` | 21 |
+| Accessibility | `evidence/accessibility.md` | 27 |
+
+Fourteen claims were independently re-fetched after the entries were written. Twelve matched their sources; two could not be confirmed either way (the iOS test API name in AX-18 and the WCAG 3 draft wording in AX-02).
+
+## Reference layers
+
+- `apple-hig/`: Apple's Human Interface Guidelines for iPhone and iPad, downloaded 2026-12-18. Every guideline is paraphrased with the reason Apple states, the kind of reason (usability, expectation, accessibility, system behaviour, aesthetic, privacy and trust, business or policy) and any specific values. Apple cites no data for its claims about behaviour; the files list those claims. `design-resources.md` catalogues Apple's design resources page. Those files are Apple's and are not redistributed here.
+- `impeccable/`: [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus, Apache License 2.0, extracted at commit 28f5b64 (2026-12-19). Every rule, threshold, detector check, rubric item and process step is paraphrased with its stated reason and labelled by basis (research, platform convention, accessibility standard, performance engineering, taste, AI tell, process, tooling), mobile applicability and grade.
+
+- `material/`: Google's [Material Design 3](https://m3.material.io) guidance (content version 2026-12-17_12-20-16) and the [Android mobile design guides](https://developer.android.com/design/ui/mobile), both downloaded 2026-12-19. About 1,900 entries, each paraphrased with Google's stated reason, kind, values, and its Apple and Impeccable counterpart. Google's research claims are flagged: it names no study. `tokens.md` holds 2,177 numeric token values (type scale, sizes, springs, elevation) resolved from Google's token tables. Material content is Google's; Android design-guide text is licensed CC BY 4.0 per developer.android.com's Content License.
+- `conflicts.md`: every conflict between Apple, Material, Impeccable and the graded research, with which to follow.
+
+Each file in the three layers ends with a cross-check against the graded evidence. The graded entries carry the result in their **Apple HIG**, **Impeccable** and **Material** fields (Material: 106 of 132 entries).
+
+## Known gaps
+
+- Many papers were readable only as abstracts because publishers blocked full text. Each entry's Verification line says what was read.
+- Paywalled Baymard research is represented by its public articles.
+- No controlled evidence was found for several common questions, including bottom versus top navigation placement, optimistic UI, long press and pull to refresh. The entries record the absence.
+- Cognitive principles (working memory, choice overload, the peak-end rule, cognitive load, heuristic evaluation and severity ratings) have no graded entries yet.
+- Many Material component measurements live in images; `tokens.md` recovers most numbers but not the motion duration tokens.
