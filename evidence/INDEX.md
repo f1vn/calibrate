@@ -1,6 +1,6 @@
 # Evidence index
 
-Generated from the entry headings. One line per entry: ID, headline grade, rule. Open the domain file for the claim, sources, boundary conditions, design implication, and the Apple HIG and Impeccable fields before citing anything.
+Generated from the entry headings. One line per entry: ID, headline grade, rule. Open the domain file for the claim, sources, boundary conditions, design implication, and the Apple HIG, Impeccable and Material fields (where present) before citing anything.
 
 ## touch-targets.md
 
@@ -151,3 +151,142 @@ Generated from the entry headings. One line per entry: ID, headline grade, rule.
 - `AX-25` [C] Make charts usable without sight: labels per mark or group with context first, an overview or Audio Graph, and non-colour encoding
 - `AX-26` [C] Never convey important information by sound alone; pair audio cues with haptics and visual cues
 - `AX-27` [D] Impeccable heuristic: "Use white text on saturated mid-luminance fills even where WCAG says dark text passes"
+
+## cognition.md
+
+- `CG-01` [A, split] Do not make people hold more than three or four new items in mind; keep the information on screen instead
+- `CG-02` [F] MYTH: "Miller's 7±2 means a menu or navigation bar should have no more than about seven items"
+- `CG-03` [B] Expect choice time to grow with the logarithm of the number of options only for practised users with stable layouts; for newcomers, each extra item adds scanning time
+- `CG-04` [F, split] MYTH: "The jam study proves that offering fewer choices increases conversion"
+- `CG-05` [B, split] When a choice set is large, make choosing easier (sort, filter, group, recommend, default) before cutting options
+- `CG-06` [A, split] Put information people must combine in one place, do not show the same information twice in two forms, and fade guidance as people gain skill
+- `CG-07` [B, split] Show options, recent items and history so people can recognise rather than recall
+- `CG-08` [A, split] Make the worst moment and the final step of a flow as good as possible, but do not expect a good ending to cancel a bad experience
+- `CG-09` [B, split] Run heuristic evaluation with three to five independent evaluators, preferably with domain expertise; one reviewer's list is a sample, not an audit
+- `CG-10` [A] Do not treat any single evaluator's or team's problem list, or their severity ratings, as the true set of problems
+- `CG-11` [F, split] MYTH: "Testing with five users finds 85% of usability problems"
+- `CG-12` [B, split] MYTH (overstated): "The aesthetic-usability effect means attractive interfaces are easier to use"
+- `CG-13` [A, split] Choose every default deliberately: most people keep it, so the default is a decision you make for them
+- `CG-14` [B, split] Preserve state across interruptions and app switches, and return people to exactly where they were
+- `CG-15` [B] Treat every notification as a cost to whatever the person is doing, even if they never open it
+- `CG-16` [B] Design mobile tasks to survive attention that comes in bursts of a few seconds
+- `CG-17` [A] Do not design phone interactions to be used while driving; hands-free does not remove the distraction
+- `CG-18` [B] Expect people using a phone while walking to notice less around them and walk less steadily; keep on-the-move tasks short
+
+## onboarding-empty-states.md
+
+- `OB-01` [B] Build a tutorial only when the interface is complex or unconventional; for familiar patterns let people learn by doing
+- `OB-02` [B] When teaching is needed, present each concept at the moment it is first needed, not in an upfront manual
+- `OB-03` [B] Do not lock the interface during tutorial steps; forced "tap here now" sequences did not improve learning
+- `OB-04` [B] Measure the effect of an on-demand help button before assuming it is harmless
+- `OB-05` [C] Show coach marks one at a time, at the point of use, in a few words, and styled so they cannot be mistaken for controls
+- `OB-06` [B, split] Start new users on the core functions and reveal advanced ones on request (progressive disclosure)
+- `OB-07` [B] Let people reach the core task without an account, and make the guest path the most prominent choice in the first screenful
+- `OB-08` [D] MYTH: "Replacing the Register button with Continue earned a retailer $300 million a year"
+- `OB-09` [C] Report retention as defined cohorts (day 1, day 7, day 30, by platform), and do not treat industry averages as targets
+- `OB-10` [C, split] MYTH: "25% of users abandon an app after one use"
+- `OB-11` [D] MYTH: "Good onboarding raises retention by 50%" and "80% of users have deleted an app because they didn't know how to use it"
+- `OB-12` [F, split] MYTH: "Users never read onboarding"
+- `OB-13` [C] If you use a guided tour, keep it to a few steps and let people start it themselves
+- `OB-14` [B] If onboarding asks for preferences, ask about things most people can answer, adapt as they answer, and allow defaults
+- `OB-15` [C] Make every empty state say why it is empty and what to do next, with a direct action; never show "no items" before loading has finished
+- `OB-16` [C] Design first-use, no-results and error states differently; give a no-results screen recovery paths, not search tips
+- `OB-17` [D, split] Offer a labelled example or template as an option, but treat "sample data beats a blank slate" as untested
+- `OB-18` [D] MYTH: "Every product has an aha-moment number (7 friends in 10 days, 2,000 messages); get new users to it and retention follows"
+- `OB-19` [B] Recommend features people have not used, in context and based on what similar users do, and measure adoption
+
+## notifications.md
+
+- `NT-01` [B] Treat every notification as an interruption with an attention cost, and send fewer of them
+- `NT-02` [B] Deliver non-urgent notifications in a few predictable batches, not one by one as they arrive
+- `NT-03` [B] Do not equate "no notifications" with wellbeing; removing them altogether raises anxiety and fear of missing out
+- `NT-04` [B] Time deferrable notifications for natural breaks: the end of a phone session, between tasks, not mid-task
+- `NT-05` [B] Make every notification worth opening: content and sender decide whether it is acted on
+- `NT-06` [C] Let people act from the notification, and open the exact related content when tapped
+- `NT-07` [C] Give each notification an honest urgency level; never use high urgency for marketing
+- `NT-08` [C] Ask for notification permission in context, after the user has seen why, not at first launch
+- `NT-09` [C, split] Use a priming screen only to explain, follow each platform's rules for it, and consider iOS provisional authorisation
+- `NT-10` [D, split] MYTH: "Push opt-in rates are about 50% on iOS and 80-90% on Android"
+- `NT-11` [D] MYTH: "Push notifications increase retention by 190% (or 3x to 10x)"
+- `NT-12` [B, split] Use badges only for real unread counts and clear them as soon as the item is seen; they pull the first tap strongly
+- `NT-13` [F, split] MYTH: "People check their phones 150 / 96 / 2,617 times a day"
+- `NT-14` [B] Assume your notifications compete with roughly 55-65 others a day, most of them personal messages
+- `NT-15` [B] Measure notification and phone-use behaviour from logs; do not trust what users estimate
+- `NT-16` [F] MYTH: "Notifications are what make people pick up their phones"
+- `NT-17` [F] MYTH: "It takes 23 minutes to refocus after an interruption (or a notification)"
+- `NT-18` [C, split] Cap repeat and low-value notifications and give in-app controls by type; treat uninstall statistics as vendor folklore
+- `NT-19` [C] Respect Focus, Do Not Disturb and quiet hours; schedule non-urgent sends for daytime in the user's time zone
+- `NT-20` [C] Keep notification text short, front-loaded, free of the app name, and private on the lock screen
+- `NT-21` [B] Do not assume sound decides whether a notification interrupts; people notice silent-mode notifications too
+
+## dark-patterns.md
+
+- `DP-01` [B] Audit every flow against a named taxonomy, and expect dark patterns to be the norm in popular apps rather than the exception
+- `DP-02` [B] Audit the app, the mobile website and the desktop website separately; the app is usually the worst
+- `DP-03` [F] MYTH: "People recognise dark patterns, so they are not really fooled by them"
+- `DP-04` [B] Never hide terms, add steps to decline, or use trick questions; in a controlled test these were the strongest manipulations
+- `DP-05` [F, split] MYTH: "Dark patterns always backfire on the business, so ethical design and the metrics always agree"
+- `DP-06` [B] Judge defaults and friction on long-run outcomes (subscribers, re-subscription, usage), never on the first A/B readout
+- `DP-07` [B, split] Show the full price, the billing period, the trial length and what happens at renewal before the first tap on "Subscribe" or "Buy"; never add mandatory fees at the end
+- `DP-08` [A, split] Do not pre-select consent, marketing opt-ins, add-ons or upgrades
+- `DP-09` [F] MYTH: "A pre-ticked box, scrolling on, or 'by continuing you agree' counts as consent"
+- `DP-10` [B] In consent banners, put "Reject all" on the first layer, with the same prominence and the same number of taps as "Accept all"
+- `DP-11` [B] Read your consent or opt-in rate as a measurement of your design, not of what users want
+- `DP-12` [B] Give "yes" and "no" equal visual weight in every prompt; do not use false hierarchy to steer the choice
+- `DP-13` [B] Write decline options in neutral words; never shame people for saying no (confirmshaming)
+- `DP-14` [B, split] Show countdowns, low-stock and "people are viewing" messages only when they are true and verifiable
+- `DP-15` [F, split] MYTH: "Countdown timers and scarcity messages reliably increase conversion"
+- `DP-16` [B, split] Make cancelling a subscription and deleting an account as easy as signing up, from inside the app
+- `DP-17` [F] MYTH: "US federal law now requires 'click to cancel' for subscriptions"
+- `DP-18` [C, split] Ask once, accept "no", and do not ask again for the same thing on a schedule (nagging)
+- `DP-19` [B] Label ads and sponsored content with the word "Advertisement" or "Sponsored", placed where the eye lands, not as a faint tag at the top
+- `DP-20` [C] Default data collection and sharing to off, and never put a persuasion screen in front of the system permission or tracking prompt (privacy zuckering)
+- `DP-21` [C] In the EU, treat deceptive or manipulative interface design on an online platform as unlawful under DSA Article 25
+- `DP-22` [C] Follow App Store and Google Play subscription rules, and guard every charge with an explicit confirmation that cannot be triggered by accident
+
+## trust-privacy.md
+
+- `TP-01` [B] Do not rely on an install-time or bulk list of permissions; people mostly do not read or understand it
+- `TP-02` [F] MYTH: "Users always click through permission dialogs"
+- `TP-03` [B] Request access while the user can see why; requests from invisible or background contexts are the least expected and the most often unwanted
+- `TP-04` [C] Treat a denial as final: design the denied state first, and never nag
+- `TP-05` [C] Ask for the least access the feature needs: approximate before precise, one-time before always, a picker before the whole library
+- `TP-06` [B] Do not count on store privacy labels being read or understood; put the key fact at the moment of decision
+- `TP-07` [B, split] Make the privacy label match what the app actually transmits, including its SDKs
+- `TP-08` [D, split] MYTH: "Users judge a site in 50 ms" (taken to mean they decide whether to trust it, or to stay, in 50 ms)
+- `TP-09` [B] Treat visual quality as one input to credibility, never as a substitute for content people can check
+- `TP-10` [D, split] MYTH: "Trust badges raise conversion by 42%" (or any other fixed percentage)
+- `TP-11` [C] MYTH (overstated): "Five reviews raise sales by 270%"
+- `TP-12` [B, split] Remove password composition rules and forced changes, allow paste and password managers, and set length rather than complexity
+- `TP-13` [B, split] Offer passkeys as the default sign-in, and design recovery and multi-device use before launch
+- `TP-14` [B] Choose second factors by measured friction: prefer device prompts or passkeys to typed codes, and plan for users without their phone
+- `TP-15` [B] Use biometric unlock to remove repeated authentication, always with a fallback, and name the method on the control
+- `TP-16` [C] If the app lets people create an account, let them delete it from inside the app, fully and without a support call
+- `TP-17` [B] Expect attention to repeated warnings to drop after the first exposures; show fewer warnings, and vary the appearance of those that must repeat
+- `TP-18` [B] Show interruptive security messages at a natural break, not in the middle of a task
+- `TP-19` [B] Make the safe choice the visually dominant default on a warning; wording alone changes little
+- `TP-20` [B, split] Default to the privacy-protective setting; defaults move choices strongly in general, but the classic privacy-default study did not replicate
+
+## charts-data.md
+
+- `CH-01` [A, split] Encode the values people must compare as position on a common scale; use length next, and keep angle, area and colour for coarse reading
+- `CH-02` [F, split] MYTH: "Pie charts are always bad"
+- `CH-03` [B] If you use a pie, keep it a plain circle: donuts are fine, but exploded, enlarged-slice, elliptical, square, 3D and nested variants add error
+- `CH-04` [B] Avoid 3D depth effects on bar charts, but expect the neighbouring bars to bias reading far more than the 3D effect
+- `CH-05` [B] On phones, lay out ranges over time on a linear axis, not a radial one
+- `CH-06` [B] For glanceable charts on watches and widgets, use simple bars or donuts with few values; avoid radial bar charts
+- `CH-07` [A, split] Expect the y-axis range to change how big an effect looks; truncation exaggerates differences in bar and line charts alike, and break symbols do not undo it
+- `CH-08` [F, split] MYTH: "Never truncate the y-axis"
+- `CH-09` [F, split] MYTH: "Banking to 45 degrees gives the aspect ratio that minimises slope-reading error"
+- `CH-10` [B] Give comparison charts enough height and gridline spacing: accuracy stops improving above about 80 px, falls at 40 px, and gridlines closer than about 8 px hurt
+- `CH-11` [B] Small line charts and sparklines can work for value comparisons at about 24 px; below that, mirror and layer them rather than shrink further
+- `CH-12` [B] Use small multiples when comparing many series across the whole time span; overlay series only for a few series and local comparisons
+- `CH-13` [B, split] Prefer side-by-side panels to superimposed scales; on dual-axis charts, do not let line crossings carry meaning
+- `CH-14` [B, split] For ordered values, use a colour scale that ramps in lightness (single-hue or a perceptually uniform multi-hue map such as viridis), not a rainbow
+- `CH-15` [C] Do not hide essential values behind hover or tooltips on touch; label key values directly and show scrubbed values in a fixed readout
+- `CH-16` [B, split] Use a chart to show a pattern or proportion and a table or list when people need exact values; on a chart that must also be precise, print the numbers
+- `CH-17` [C] Use familiar tick steps, short axis labels, and spelled-out units and dates
+- `CH-18` [C] Adapt charts for small screens rather than shrinking them, and check that the message survives each change
+- `CH-19` [D] MYTH: "People process visuals 60,000 times faster than text"
+
+Total: 251 entries across 12 domains; 50 myth entries. Headline grades: A=13, B=113, C=75, D=24, F=26.
