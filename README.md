@@ -20,6 +20,10 @@ Then run `/calibrate` in Claude Code. Add `-g` to install it for every project.
 | `/calibrate myth "<claim>"` | Checks a UX claim or statistic: holds, holds in part, no evidence, contradicted or not covered |
 | `/calibrate design [what]` | Guides a new screen or flow, citing the evidence behind each decision |
 | `/calibrate conflicts <topic>` | Shows what the research, Apple, Material, WCAG and Impeccable each say, and which to follow |
+| `/calibrate fix [screen]` | Audits, then fixes the code: blockers first, smallest change, with a before and after |
+| `/calibrate harden [screen]` | Adds the states screens usually miss: loading, empty, error, offline, denied, huge text |
+| `/calibrate polish [screen]` | Makes it feel finished, and says which changes are evidence and which are taste |
+| `/calibrate flow <task>` | Walks a whole task like sign-up or checkout, finds friction and dark patterns, proposes a shorter flow |
 
 Without a mode, the skill picks one from the request.
 

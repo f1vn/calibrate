@@ -1,7 +1,7 @@
 ---
 name: calibrate
-description: Evidence-graded mobile UI/UX guidance for iOS apps, Android apps and mobile web. Use when designing, building, reviewing or auditing a mobile screen, flow or component, or when someone cites a UX "law" or statistic (thumb zone, Hick's law, 3-click rule, 53% abandon after 3 seconds, Doherty threshold, 45-75 characters) and you need to know whether the research supports it, or when you need Apple's Human Interface Guidelines or Google's Material Design 3 with their stated reasons, or where Apple, Material and Impeccable conflict. Every rule is traced to a source and graded A to F. Modes are /calibrate audit, /calibrate myth "<claim>", /calibrate design, /calibrate conflicts <topic>.
-argument-hint: "[audit | myth \"<claim>\" | design | conflicts <topic>] [target]"
+description: Evidence-graded mobile UI/UX guidance for iOS apps, Android apps and mobile web. Use when designing, building, reviewing or auditing a mobile screen, flow or component, or when someone cites a UX "law" or statistic (thumb zone, Hick's law, 3-click rule, 53% abandon after 3 seconds, Doherty threshold, 45-75 characters) and you need to know whether the research supports it, or when you need Apple's Human Interface Guidelines or Google's Material Design 3 with their stated reasons, or where Apple, Material and Impeccable conflict. Every rule is traced to a source and graded A to F. Modes are /calibrate audit, fix, harden, polish, flow, myth "<claim>", design and conflicts <topic>; fix, harden, polish and flow change the UI, not just review it.
+argument-hint: "[audit | fix | harden | polish | flow | myth \"<claim>\" | design | conflicts <topic>] [target]"
 ---
 
 # Calibrate
@@ -21,7 +21,7 @@ Scope is mobile only: iOS apps, Android apps and mobile web. Much of the underly
 
 ## Modes
 
-Read the first word of the arguments. With no arguments, or a first word that is not a mode, pick the mode from the request: a screen or code to check is `audit`, a quoted claim or "is it true that" is `myth`, something to build is `design`, two sources disagreeing is `conflicts`.
+Read the first word of the arguments. With no arguments, or a first word that is not a mode, pick the mode from the request: a screen or code to check is `audit`, a request to improve or fix it is `fix`, missing states or edge cases is `harden`, "make it feel finished" is `polish`, a multi-screen task such as sign-up or checkout is `flow`, a quoted claim or "is it true that" is `myth`, something to build is `design`, two sources disagreeing is `conflicts`.
 
 | Mode | Use | Procedure |
 |---|---|---|
@@ -29,6 +29,12 @@ Read the first word of the arguments. With no arguments, or a first word that is
 | `myth "<claim>"` | Check a UX claim, statistic or "law" someone cited | "Checking a claim" |
 | `design [what]` | Guide a new screen, flow or component | "Guiding a new design" |
 | `conflicts <topic>` | See what Apple, Material, Impeccable and the research each say on one topic | "Looking up a conflict" |
+| `fix [target]` | Audit, then edit the code to fix blockers and major issues, smallest change first | `modes/fix.md` |
+| `harden [target]` | Build the missing states: loading, empty, error, offline, interrupted, denied, huge text | `modes/harden.md` |
+| `polish [target]` | Make it feel finished, keeping evidence, platform convention and taste in separate lists | `modes/polish.md` |
+| `flow <task>` | Walk a whole task screen by screen, find friction and dark patterns, propose a shorter honest flow | `modes/flow.md` |
+
+For `fix`, `harden`, `polish` and `flow`, read the mode file before starting; it holds the procedure and the report format. These modes edit code: change only what the procedure covers, and list product decisions instead of making them.
 
 State the mode you are in on the first line of your answer, for example `CALIBRATE // AUDIT`.
 
